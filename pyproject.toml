@@ -53,7 +53,9 @@ dependencies = [
     # cryptography floor below: the lock alone is a point-in-time resolution,
     # only the declared floor binds a future re-resolve. mflux already requires
     # transformers >=5.0.0,<6.0, so this floor costs nothing.
-    "transformers>=5.10.0 ; sys_platform == 'darwin'",
+    # <5.25: transformers 5.25+ requires huggingface-hub>=2.4,<3 while mflux requires
+    # huggingface-hub<2.0, so Dependabot's bump to 5.27.1 cannot resolve (measured 2026-12-15).
+    "transformers>=5.10.0,<5.25 ; sys_platform == 'darwin'",
     # PYSEC-2025-194: fixed in torch 2.13.0. torch is not imported by this
     # service (generation is MLX/mflux); it arrives as a transitive of mflux,
     # which declares `torch<3.0,>=2.8.0` (python_full_version >= "3.13") — i.e.
