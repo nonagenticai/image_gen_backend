@@ -1,4 +1,7 @@
 version: 2
+# Re-validated 2026-12-15: transformers is bounded <5.25 in pyproject.toml (mflux
+# requires huggingface-hub<2.0), so the update group resolves. This touch makes
+# Dependabot re-evaluate the stale job.
 updates:
   - package-ecosystem: uv
     directory: /
